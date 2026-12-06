@@ -1,0 +1,3 @@
+CREATE TABLE model_daily_usage(day TEXT PRIMARY KEY, used INTEGER NOT NULL DEFAULT 0 CHECK(used BETWEEN 0 AND 100));
+CREATE TABLE model_locks(key TEXT PRIMARY KEY, expires_at INTEGER NOT NULL);
+CREATE TABLE provider_evaluations(id TEXT PRIMARY KEY, model TEXT NOT NULL, task TEXT NOT NULL, result_json TEXT NOT NULL, observed_at TEXT NOT NULL);

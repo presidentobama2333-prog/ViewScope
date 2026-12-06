@@ -1,0 +1,8 @@
+[Unit]
+Description=ViewScope background queue
+[Timer]
+OnBootSec=25s
+OnUnitInactiveSec=12s
+AccuracySec=2s
+[Install]
+WantedBy=timers.target

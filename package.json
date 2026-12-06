@@ -1,0 +1,45 @@
+{
+  "name": "viewscope",
+  "version": "0.2.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "node scripts/dev.mjs",
+    "web:dev": "vite --host 0.0.0.0",
+    "build": "vite build && node scripts/build.mjs",
+    "typecheck": "tsc --noEmit",
+    "test": "vitest run",
+    "test:e2e": "playwright test",
+    "db:local": "wrangler d1 migrations apply viewscope --local",
+    "probe": "node scripts/probe.mjs",
+    "check": "npm run typecheck && npm test && npm run build",
+    "lint": "npm run typecheck",
+    "start:node": "node node/server.mjs",
+    "collect:node": "node node/collect.mjs",
+    "import:node": "node node/import-snapshot.mjs",
+    "test:node": "node --test tests/node/*.test.mjs",
+    "build:cloudbase": "node cloudbase/build.mjs"
+  },
+  "dependencies": {
+    "@xyflow/react": "^12.9.0",
+    "echarts": "^6.0.0",
+    "hono": "^4.10.0",
+    "lucide-react": "^0.468.0",
+    "react": "^19.2.0",
+    "react-dom": "^19.2.0",
+    "zod": "^4.1.0",
+    "json-bigint": "^1.0.0"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "^5.20261110.1",
+    "@playwright/test": "^1.56.0",
+    "@types/react": "^19.2.0",
+    "@types/react-dom": "^19.2.0",
+    "@vitejs/plugin-react": "^5.1.0",
+    "typescript": "^5.9.0",
+    "vite": "^7.2.0",
+    "vitest": "^4.0.0",
+    "wrangler": "^4.45.0",
+    "esbuild": "^0.25.0"
+  }
+}
